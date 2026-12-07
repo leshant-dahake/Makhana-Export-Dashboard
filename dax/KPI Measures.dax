@@ -1,0 +1,20 @@
+// KPI measures used in the Makhana Export Dashboard (table: 'KPI')
+// 'KPI' is quoted because KPI is a reserved word in DAX.
+
+Export Volume =
+FORMAT ( SUM ( 'KPI'[Export volume (MT)] ), "#,##0.0" ) & " MT"
+
+Export Value USD =
+"$" & FORMAT ( SUM ( 'KPI'[Export value (USD mn)] ), "0.00" ) & " Mn"
+
+Export Value INR =
+"₹" & FORMAT ( SUM ( 'KPI'[Export value (INR cr)] ), "0.00" ) & " Cr"
+
+Value per kg =
+"$" & FORMAT ( SUM ( 'KPI'[Avg value per kg (USD)] ), "0.00" ) & " /kg"
+
+India Price 2025 =
+"₹" & FORMAT ( SUM ( 'KPI'[India price 2025 (INR/kg)] ), "#,##0" ) & " /kg"
+
+Price Growth 2020-25 =
+"+" & FORMAT ( SUM ( 'KPI'[Price growth 2020-25 (%)] ), "0" ) & "%"
